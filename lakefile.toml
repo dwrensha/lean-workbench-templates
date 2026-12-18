@@ -1,11 +1,25 @@
 name = "project"
 version = "0.1.0"
-defaultTargets = ["Main"]
+defaultTargets = ["Main", "Book", "generate-book"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.37.1"
+rev = "v4.37.0"
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.37.0"
 
 [[lean_lib]]
 name = "Main"
+
+# The Verso document: Book.lean and the chapters under Book/.
+[[lean_lib]]
+name = "Book"
+
+# Generates the document's HTML. Named in workbench-publish.toml.
+[[lean_exe]]
+name = "generate-book"
+root = "BookMain"
